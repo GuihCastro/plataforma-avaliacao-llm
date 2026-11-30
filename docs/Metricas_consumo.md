@@ -1,74 +1,63 @@
-# Métricas de Desempenho e Consumo dos Modelos
+# Métricas de desempenho e consumo dos modelos
 
-## 1. Objetivo
+## Escopo e fontes
 
-Esta etapa tem como objetivo medir o desempenho dos três modelos de linguagem utilizados na plataforma, considerando a quantidade de acertos, o tempo de execução e o consumo de tokens.
+Este documento distingue duas execuções que não devem ser combinadas:
 
-Foram utilizados os mesmos 100 casos de teste do conjunto `eval/datasets/test_cases.csv`, totalizando 300 avaliações.
+- **Comparação histórica exibida pelo painel:** [`eval/results/results_100_metrics.csv`](../eval/results/results_100_metrics.csv), com 300 registros, 100 por classificador.
+- **Comparação real de 26/11/2026:** [relatório `20261126-200844`](comparacao-20261126-200844.md) e seu [CSV original](../eval/results/execucoes/20261126-200844/comparacao.csv).
 
-## 2. Modelos avaliados
+Os resultados abaixo são específicos de cada CSV. As latências e os tokens dos classificadores não incluem o tempo nem os tokens do juiz. A métrica de acurácia é a proporção de classificações corretas (`correct=true`) entre os casos avaliados.
 
-- Qwen 2.5 1.5B
-- Llama 3.2 3B
-- Gemma 3 1B
+## Comparação histórica — CSV aberto pelo painel
 
-## 3. Resultados
+Recalculada a partir de `eval/results/results_100_metrics.csv`. Cada classificador foi avaliado em 100 casos.
 
-| Modelo | Acertos | Erros | Precisão |
-|---|---:|---:|---:|
-| Qwen 2.5 1.5B | 49 | 51 | 49% |
-| Llama 3.2 3B | 22 | 78 | 22% |
-| Gemma 3 1B | 37 | 63 | 37% |
+| Classificador | Acertos | Erros | Acurácia | Latência de geração total | Média por caso | Tokens de entrada | Tokens de saída | Tokens totais |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen 2.5 1.5B | 46 | 54 | 46% | 206,7333 s | 2,0673 s | 9.325 | 324 | 9.649 |
+| Llama 3.2 3B | 24 | 76 | 24% | 208,0934 s | 2,0809 s | 8.928 | 357 | 9.285 |
+| Gemma 3 1B | 32 | 68 | 32% | 207,8068 s | 2,0781 s | 6.439 | 315 | 6.754 |
+| **Total** | **102/300** | **198/300** | **34%** | **622,6335 s** | — | **24.692** | **996** | **25.688** |
 
-## 4. Tempo de execução
+As latências são a soma de `latency_seconds` por classificador; não representam o tempo de parede de uma execução. Os tokens vêm dos campos `prompt_tokens`, `completion_tokens` e `total_tokens`.
 
-| Modelo | Tempo total | Tempo médio por caso |
-|---|---:|---:|
-| Qwen 2.5 1.5B | 207,82 s | 2,0782 s |
-| Llama 3.2 3B | 210,40 s | 2,1040 s |
-| Gemma 3 1B | 208,85 s | 2,0885 s |
+### Juiz na comparação histórica
 
-O tempo total somado das três avaliações foi de aproximadamente 627,07 segundos, equivalente a 10 minutos e 27 segundos.
+O CSV histórico contém `judge_correct` e `judge_reason`, mas não contém métricas separadas de chamadas, tokens ou duração do juiz. Neste arquivo, as contagens de `judge_correct` coincidem com as de `correct`; por isso, elas não são apresentadas como uma medição independente do juiz e não são somadas às métricas de consumo dos classificadores.
 
-## 5. Consumo de tokens
+## Comparação real — execução `20261126-200844`
 
-| Modelo | Tokens de entrada | Tokens de saída | Total |
-|---|---:|---:|---:|
-| Qwen 2.5 1.5B | 9.325 | 326 | 9.651 |
-| Llama 3.2 3B | 8.928 | 376 | 9.304 |
-| Gemma 3 1B | 6.439 | 307 | 6.746 |
-| **Total** | **24.692** | **1.009** | **25.701** |
+Esta execução tem CSV e tempos próprios; seus valores não substituem nem atualizam os históricos acima. A tabela foi recalculada a partir de `eval/results/execucoes/20261126-200844/comparacao.csv`.
 
-Os valores foram obtidos diretamente das métricas retornadas pela API local do Ollama, considerando os tokens de entrada (`prompt_eval_count`) e de saída (`eval_count`).
+| Classificador | Acertos | Erros | Acurácia | Latência de geração total | Média por caso | Tokens de entrada | Tokens de saída | Tokens totais |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen 2.5 1.5B | 52 | 48 | 52% | 73,0244 s | 0,7302 s | 9.325 | 335 | 9.660 |
+| Llama 3.2 3B | 20 | 80 | 20% | 1.312,3760 s | 13,1238 s | 8.928 | 345 | 9.273 |
+| Gemma 3 1B | 38 | 62 | 38% | 72,8057 s | 0,7281 s | 6.439 | 305 | 6.744 |
+| **Total** | **110/300** | **190/300** | **36,7%** | **1.458,2061 s** | — | **24.692** | **985** | **25.677** |
 
-## 6. Análise dos resultados
+Essas latências são as somas de `latency_seconds` das gerações classificadoras. Não são o tempo total de parede da rodada, que foi de 1 h 10 min 16,633698 s segundo os metadados. Detalhes da execução e dos arquivos originais estão no [relatório da comparação real](comparacao-20261126-200844.md).
 
-O Qwen 2.5 1.5B apresentou a maior precisão, com 49 acertos em 100 casos. O Gemma 3 1B obteve 37% de precisão, enquanto o Llama 3.2 3B apresentou 22%.
+### Métricas do juiz nesta execução real
 
-Em relação ao consumo, o Gemma 3 1B apresentou o menor total de tokens, com 6.746. O Qwen 2.5 1.5B consumiu 9.651 tokens e o Llama 3.2 3B consumiu 9.304.
+As métricas do juiz são independentes das métricas classificadoras. Os 110 acertos exatos foram avaliados diretamente pelo Python, sem chamada ao juiz. Das outras 190 respostas, houve 190 chamadas: 188 vereditos negativos válidos e dois JSONs inválidos no Qwen, sem veredito válido. Não houve falha classificadora registrada.
 
-Os tempos de execução foram próximos entre os três modelos, ficando em torno de 208 a 210 segundos para cada bateria de 100 casos.
+| Métrica das chamadas do juiz | Total |
+|---|---:|
+| Tokens de entrada (prompt) | 51.614 |
+| Tokens de saída (conclusão) | 5.698 |
+| Tokens totais | 57.312 |
+| Duração reportada pelo Ollama | 2.699,5814 s |
 
-Os resultados indicam que o modelo com maior número de parâmetros não necessariamente apresenta a melhor precisão na tarefa avaliada. Nesta execução, o Qwen 2.5 1.5B apresentou o melhor resultado de classificação.
+A duração do juiz é a soma de `judge_ollama_duration_seconds` no CSV; não é tempo de parede a somar à duração total da rodada. Os detalhes e limites estão no [relatório da execução real](comparacao-20261126-200844.md).
 
-## 7. Limitações
+## Reprodução de uma nova comparação
 
-Os resultados representam uma execução específica e podem apresentar pequenas variações em novas execuções.
+Com o Ollama em funcionamento e os modelos necessários instalados, execute o comando abaixo usando um caminho de saída **novo, que ainda não exista**:
 
-A precisão foi calculada comparando a resposta gerada com a categoria esperada, após normalização textual. Portanto, respostas semanticamente corretas, mas diferentes do nome exato da categoria, podem ser contabilizadas como incorretas.
-
-O consumo de tokens e os tempos apresentados correspondem às chamadas de geração dos três modelos avaliados. O consumo do LLM Judge não está incluído nesses totais.
-
-## 8. Reprodutibilidade
-
-Para executar novamente a comparação, com o Ollama em funcionamento e os modelos instalados, utilizar:
-
-```bash
-python -m eval.model_comparison
+```powershell
+.\.venv\Scripts\python.exe -m eval.model_comparison --output eval/results/comparacao-nova.csv
 ```
 
-O arquivo gerado é:
-
-`eval/results/results_100_metrics.csv`
-
-Ele contém os resultados individuais, tempos, tokens e informações da avaliação pelo LLM Judge.
+`--output` é obrigatório. O arquivo indicado não pode existir: escolha outro nome se `eval/results/comparacao-nova.csv` já tiver sido criado. A execução grava também um arquivo de metadados ao lado do CSV; ela não deve sobrescrever `eval/results/results_100_metrics.csv`.

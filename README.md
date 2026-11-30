@@ -14,6 +14,12 @@
 
 Plataforma para avaliar modelos de linguagem e prompts na classificação de chamados de suporte em português. Projeto Integrador — Tema 3.
 
+## Relatórios de execuções reais
+
+- [Comparação real de modelos — 26/11/2026](docs/comparacao-20261126-200844.md)
+- [Regressão real de prompt — 23/11/2026](docs/regressao-20261123-213619.md)
+- [Índice de evidências](evidencias/README.md)
+
 ## Painel de resultados (T11)
 
 O painel abre os [resultados salvos dos modelos](eval/results/results_100_metrics.csv). Compare acurácia, latência de geração e tokens, selecione um modelo e consulte o chamado, a resposta original e o parecer do juiz. A consulta funciona localmente, sem iniciar o Ollama.
