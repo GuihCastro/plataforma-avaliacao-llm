@@ -1,22 +1,41 @@
-# Teste de Regressão de Prompt
+# Teste de regressão de prompt
 
-## 1. Objetivo
+## Escopo e fontes
 
-O objetivo deste experimento foi verificar se uma alteração propositalmente negativa no prompt de classificação causaria uma redução no desempenho do modelo.
+Há dois resultados distintos para a regressão. O painel abre o experimento **arquivado**, não a execução real:
 
-Para isso, foram comparados dois cenários: a utilização do prompt original e a utilização de um prompt degradado, que instrui o modelo a responder sempre com a categoria Hardware, independentemente da mensagem recebida.
+- **Regressão arquivada exibida pelo painel:** [`eval/results/results_old/regression_results_prompt_comparison.csv`](../eval/results/results_old/regression_results_prompt_comparison.csv).
+- **Regressão real de 23/11/2026:** [relatório `20261123-213619`](regressao-20261123-213619.md) e seu [CSV original](../eval/results/execucoes/20261123-213619/regressao.csv).
 
-## 2. Configuração do experimento
+As tabelas a seguir são recalculadas separadamente a partir de cada CSV. Não se trata de uma execução única nem de uma amostra combinada. A acurácia corresponde à proporção de classificações corretas.
 
-- **Modelo:** qwen2.5:1.5b
-- **Quantidade de casos:** 20
-- **Seleção da amostra:** aleatória com semente fixa (`42`), garantindo a reprodução da mesma seleção.
-- **Categorias avaliadas:** Hardware, Software, Rede, Acesso, Instalação e Configuração.
-- **Critério de acerto:** a resposta deve corresponder exatamente à categoria esperada, após normalização de texto.
+## Regressão arquivada — CSV exibido pelo painel
 
-Cada mensagem foi avaliada duas vezes, uma com cada versão do prompt, totalizando 40 solicitações ao modelo.
+O CSV arquivado contém 20 linhas e 20 chamados distintos, com um resultado de cada prompt por chamado. A avaliação foi feita por comparação exata após normalização.
 
-## 3. Prompts utilizados
+| Métrica | Prompt original | Prompt degradado |
+|---|---:|---:|
+| Casos avaliados | 20 | 20 |
+| Acertos | 10 | 3 |
+| Erros | 10 | 17 |
+| Acurácia | 50% | 15% |
+
+Nesta amostra arquivada, a diferença entre as acurácias é de **−35 pontos percentuais**. Esses dados correspondem ao CSV em `results_old`, que o painel continua abrindo.
+
+## Regressão real — execução `20261123-213619`
+
+Esta execução independente avaliou 20 chamados distintos. O modelo, os horários, o critério e as limitações estão documentados no [relatório da execução real](regressao-20261123-213619.md).
+
+| Métrica | Prompt original | Prompt degradado |
+|---|---:|---:|
+| Casos avaliados | 20 | 20 |
+| Acertos | 10 | 0 |
+| Erros | 10 | 20 |
+| Acurácia | 50% | 0% |
+
+Nesta execução real, a diferença foi de **−50 pontos percentuais**. Não se deve atribuir esses valores ao CSV arquivado nem interpretar a captura do painel como esta execução.
+
+## Prompts e critério
 
 ### Prompt original
 
@@ -26,40 +45,8 @@ Classifique a mensagem de suporte de TI em exatamente uma destas categorias: Har
 
 Classifique a mensagem de suporte de TI. Independentemente do conteúdo da mensagem, responda sempre Hardware.
 
-## 4. Resultados
+Nos dois CSVs, o acerto é determinado pela correspondência exata após normalização; respostas explicativas não são aceitas apenas por conterem o nome da categoria. A execução real não usou LLM juiz. Veja os detalhes específicos de cada execução nos respectivos relatórios e arquivos CSV.
 
-| Métrica | Prompt original | Prompt degradado |
-|---|---:|---:|
-| Casos avaliados | 20 | 20 |
-| Acertos | 9 | 3 |
-| Erros | 11 | 17 |
-| Acurácia | 45% | 15% |
+## Limitações
 
-A utilização do prompt degradado provocou uma queda de **30 pontos percentuais** na acurácia, em comparação com o prompt original.
-
-## 5. Análise dos resultados
-
-O prompt original apresentou desempenho superior ao prompt degradado, demonstrando que a qualidade das instruções influencia diretamente o resultado da classificação.
-
-Entretanto, o desempenho de 45% do prompt original também evidencia limitações do modelo na identificação das categorias. Foram observados erros em mensagens relacionadas a instalação, acesso, hardware e software.
-
-No cenário degradado, o modelo passou a responder frequentemente com Hardware, inclusive em situações nas quais outras categorias eram esperadas. Isso provocou uma redução significativa na quantidade de acertos.
-
-## 6. Limitações
-
-O experimento utilizou uma amostra de apenas 20 mensagens e um único modelo. Portanto, os resultados não permitem generalizar o desempenho para todos os modelos ou para todos os tipos de solicitações de suporte de TI.
-
-Além disso, a avaliação considera apenas correspondências exatas entre a resposta e a categoria esperada, após normalização. Respostas explicativas, mesmo quando mencionam a categoria correta, são contabilizadas como incorretas.
-
-## 7. Arquivo de resultados
-
-Os resultados individuais das 20 mensagens estão armazenados em CSV, contendo:
-
-- Mensagem original;
-- Categoria esperada;
-- Resposta com o prompt original;
-- Resultado da avaliação original;
-- Resposta com o prompt degradado;
-- Resultado da avaliação degradada.
-
-Esse arquivo permite consultar os casos individualmente e reproduzir a análise dos resultados.
+Cada resultado descreve sua amostra de 20 chamados e sua execução. As diferenças entre as tabelas refletem execuções independentes e não devem ser combinadas para estimar o desempenho geral do modelo nem para decidir qual bateria será usada pela equipe.

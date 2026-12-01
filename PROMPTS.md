@@ -629,6 +629,51 @@ O comando solicitado foi executado na `.venv`:
 - **Pendências preservadas:** comparação completa dos três modelos e CI verde na tag `v1.0`.
 - **Escopo:** nenhum código ou resultado anterior foi alterado; modelos não foram executados; não houve commit nem push.
 
+### Reconciliação das métricas e regressões nos relatórios
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Reconcilie docs/Metricas_consumo.md e docs/Teste_regressao.md
+> com os CSVs e relatórios existentes.
+>
+> Diferencie explicitamente:
+> - comparação histórica: eval/results/results_100_metrics.csv;
+> - comparação real: docs/comparacao-20261126-200844.md;
+> - regressão arquivada: CSV em eval/results/results_old/;
+> - regressão real: docs/regressao-20261123-213619.md.
+>
+> Recalcule as tabelas a partir dos respectivos CSVs.
+> Não misture números, tempos ou tokens de execuções diferentes.
+> Use “acurácia” para a proporção de classificações corretas.
+> Mantenha separadas as métricas classificadoras e do juiz.
+>
+> Corrija a reprodução da comparação: --output é obrigatório,
+> e o arquivo indicado deve ser novo.
+>
+> No README principal, adicione links para os dois relatórios
+> reais e para evidencias/README.md. Preserve a explicação de
+> que o painel abre os resultados históricos.
+>
+> Atualize a situação da reconciliação em evidencias/README.md
+> conforme o que efetivamente resolver. Não declare decisão
+> da equipe sobre a bateria final nem encerre outras pendências.
+>
+> Registre integralmente este pedido e as alterações na seção
+> de Guilherme em PROMPTS.md.
+>
+> Não altere código, CSVs, metadados, logs ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff
+> e git status --short.
+
+- **Arquivos consultados:** os dois documentos de métricas/regressão, os relatórios das execuções reais, os quatro CSVs de origem e os textos existentes no README e em `evidencias/README.md`.
+- **Conferências dos CSVs:** `results_100_metrics.csv` contém 300 resultados; acertos 46/24/32, latências somadas de 206,7333/208,0934/207,8068 s e tokens totais 9.649/9.285/6.754. `comparacao.csv` da execução real contém 300 resultados; acertos 52/20/38 e métricas classificadoras e do juiz documentadas separadamente. A regressão arquivada contém 20 pares com 10/3 acertos; a regressão real contém 20 pares com 10/0.
+- **Alterações:** `docs/Metricas_consumo.md` separa comparação histórica e real e classificador e juiz, com tabelas recalculadas e comando de reprodução com `--output` obrigatório e caminho novo. `docs/Teste_regressao.md` separa os resultados arquivado e real. O README aponta para os dois relatórios reais e para o índice de evidências, preservando a informação de que o painel abre resultados históricos. `evidencias/README.md` registra a reconciliação como concluída apenas para esses números e mantém pendente a escolha da bateria pela equipe e as demais pendências.
+- **Escopo e verificações:** nenhum código, CSV, metadado, log ou tag foi alterado; não foram executados modelos; não houve commit ou push. Foram conferidos os links relativos dos documentos e executado `git diff --check`; o diff e `git status --short` foram apresentados.
+
 ---
 
 
