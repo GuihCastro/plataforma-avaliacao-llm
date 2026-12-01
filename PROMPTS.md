@@ -674,6 +674,45 @@ O comando solicitado foi executado na `.venv`:
 - **Alterações:** `docs/Metricas_consumo.md` separa comparação histórica e real e classificador e juiz, com tabelas recalculadas e comando de reprodução com `--output` obrigatório e caminho novo. `docs/Teste_regressao.md` separa os resultados arquivado e real. O README aponta para os dois relatórios reais e para o índice de evidências, preservando a informação de que o painel abre resultados históricos. `evidencias/README.md` registra a reconciliação como concluída apenas para esses números e mantém pendente a escolha da bateria pela equipe e as demais pendências.
 - **Escopo e verificações:** nenhum código, CSV, metadado, log ou tag foi alterado; não foram executados modelos; não houve commit ou push. Foram conferidos os links relativos dos documentos e executado `git diff --check`; o diff e `git status --short` foram apresentados.
 
+### Confirmação das fontes do relatório final
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Registre a confirmação de Guilherme sobre as fontes escolhidas
+> para o relatório final:
+>
+> - Comparação: execução 20261126-200844, com os três modelos,
+>   100 chamados por modelo e acurácias exatas de 52%/20%/38%.
+> - Regressão: execução 20261123-213619, com 20 pares,
+>   50% no prompt original e 0% no degradado: queda de 50 p.p.
+>
+> No README.md, identifique essas execuções como as fontes
+> selecionadas para o relatório final, com links aos relatórios.
+>
+> Em evidencias/README.md, registre a escolha como confirmada,
+> retirando somente essa pendência. Identifique a confirmação
+> como informada por Guilherme; não invente votos ou manifestações
+> individuais dos demais integrantes.
+>
+> Preserve os resultados históricos e esclareça que o painel
+> continua abrindo os CSVs históricos por padrão.
+> Mantenha as limitações e as demais pendências.
+>
+> Registre integralmente este pedido, a confirmação e as alterações
+> na seção de Guilherme em PROMPTS.md.
+>
+> Não altere código, dados, relatórios das execuções ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff
+> e git status --short.
+
+- **Confirmação registrada:** Guilherme selecionou a comparação `20261126-200844` (três modelos, 100 chamados por modelo, acurácias 52%/20%/38%) e a regressão `20261123-213619` (20 pares, acurácias 50%/0%, queda de 50 p.p.) como fontes do relatório final. O registro não atribui votos ou manifestações individuais aos demais integrantes.
+- **Alterações:** o README identifica essas fontes e liga os relatórios, preserva os CSVs históricos e esclarece o comportamento padrão do painel. `evidencias/README.md` registra a confirmação atribuída a Guilherme e retira apenas a pendência da escolha da bateria; as limitações e demais pendências permanecem.
+- **Escopo:** nenhum código, dado, relatório das execuções ou tag foi alterado; modelos não foram executados; não houve commit ou push.
+
 ---
 
 
