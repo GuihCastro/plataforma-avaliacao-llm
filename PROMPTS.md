@@ -794,6 +794,93 @@ O comando solicitado foi executado na `.venv`:
 - **Correções registradas:** atualizadas as tabelas para identificar os resultados do CSV histórico e separá-los da comparação real; diferenciados o CSV arquivado da regressão real, com links aos respectivos relatórios e logs; marcada como concluída a reconciliação e registradas as fontes reais confirmadas por Guilherme. Atualizada a seção de CI com a execução aprovada e a captura existentes. Corrigida a descrição de `test_ollama_client.py`: requisições e falhas são simuladas, sem dependência de um serviço Ollama ou de modelos instalados. Preservadas como históricas as verificações anteriores e a ressalva de que a validação inicial do Compose não incluiu inferência, distinta das execuções reais posteriores. Mantida a duração de aproximadamente 1 min 43 s do vídeo e a pendência de que não atende ao intervalo de 3–5 minutos; outras pendências não foram encerradas.
 - **Escopo:** nenhum código, resultado ou tag foi alterado; modelos não foram executados; não houve commit ou push.
 
+### Origem dos dados e licenças dos modelos
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Crie docs/origem-dados-e-licencas.md.
+>
+> Registre a confirmação informada por Guilherme nesta interação:
+> os 100 chamados, incluindo os exemplos iniciais, foram criados
+> artificialmente para o projeto, sem copiar bases externas ou
+> chamados reais. Diferencie essa confirmação da análise estrutural
+> já existente; não atribua autoria individual sem registro.
+>
+> Documente os quatro modelos, suas funções, digests completos
+> e quantizações registrados em:
+> eval/results/execucoes/20261126-200844/comparacao.csv.metadata.json
+>
+> Licenças identificadas e fontes:
+> - qwen2.5:1.5b — Apache 2.0:
+>   https://ollama.com/library/qwen2.5:1.5b/blobs/832dd9e00a68
+> - qwen2.5:3b, juiz — Qwen Research:
+>   https://ollama.com/library/qwen2.5:3b/blobs/b5c0e5cf74cf
+> - llama3.2:3b — Llama 3.2 Community License:
+>   https://ollama.com/library/llama3.2:3b/blobs/fcc5a6bec9da
+> - gemma3:1b — Gemma Terms of Use:
+>   https://ollama.com/library/gemma3:1b/blobs/dd084c7d92a3
+>
+> Confira as fontes e resuma fielmente as condições relevantes.
+> Destaque que a licença do juiz Qwen 3B prevê uso não comercial
+> para pesquisa ou avaliação. Não confunda suas condições com
+> a licença Apache 2.0 do Qwen 1.5B.
+>
+> Diferencie a licença MIT do projeto das licenças dos pesos.
+> Não atribua automaticamente MIT ao dataset ou às saídas:
+> a licença específica desses arquivos ainda não foi definida
+> nesta confirmação.
+>
+> Atualize docs/documentacao-tecnica.md e evidencias/README.md
+> com links ao novo documento e o alcance do que foi esclarecido.
+> Encerre somente as pendências efetivamente resolvidas.
+>
+> Registre integralmente este pedido, a confirmação e as fontes
+> consultadas na seção de Guilherme em PROMPTS.md.
+>
+> Não altere LICENSE, código, dados, resultados ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff
+> e git status --short.
+
+- **Confirmação registrada:** Guilherme informou nesta interação que os 100 chamados, inclusive os exemplos iniciais, foram criados artificialmente para o projeto sem cópia de bases externas ou chamados reais. Essa confirmação de procedência não identifica autoria individual.
+- **Fontes consultadas:** `eval/results/execucoes/20261126-200844/comparacao.csv.metadata.json`; `eval/datasets/test_cases.csv`; `docs/relatorio_qualidade_dados.md`; `LICENSE`; páginas de blobs Ollama para [Qwen 2.5 1.5B](https://ollama.com/library/qwen2.5:1.5b/blobs/832dd9e00a68), [Qwen 2.5 3B](https://ollama.com/library/qwen2.5:3b/blobs/b5c0e5cf74cf), [Llama 3.2 3B](https://ollama.com/library/llama3.2:3b/blobs/fcc5a6bec9da) e [Gemma 3 1B](https://ollama.com/library/gemma3:1b/blobs/dd084c7d92a3); textos oficiais da [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), [Qwen Research](https://huggingface.co/Qwen/Qwen2.5-3B/raw/main/LICENSE), [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/) e [Gemma Terms of Use](https://ai.google.dev/gemma/terms); licença do repositório e os registros estruturais indicados acima.
+- **Alterações:** criado `docs/origem-dados-e-licencas.md` com a confirmação de procedência separada da análise estrutural, os quatro modelos e seus papéis, digests completos, quantizações, fontes e resumos das condições. O texto destaca a restrição não comercial Qwen Research para o juiz Qwen 3B, distingue-a da Apache 2.0 do Qwen 1.5B e não atribui MIT ao dataset nem às saídas. `docs/documentacao-tecnica.md` e `evidencias/README.md` agora apontam para o documento e mantêm pendente a licença específica do dataset e dos resultados.
+- **Escopo:** `LICENSE`, código, dados, resultados e tag não foram alterados; modelos não foram executados; não houve commit ou push.
+
+### Corrigindo informações desatualizadas sobre procedência, licenças e testes
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Corrija duas afirmações desatualizadas:
+>
+> 1. Em docs/documentacao-tecnica.md, seção 8:
+>    registre que a procedência sintética foi confirmada e as
+>    licenças dos quatro modelos foram identificadas.
+>    Preserve como pendente a definição das licenças específicas
+>    do dataset e dos resultados.
+>
+> 2. Em evidencias/README.md:
+>    substitua a afirmação de que o teste do cliente depende
+>    do Ollama local. Confira tests/test_ollama_client.py e
+>    descreva os testes simulados, sem dependência de serviço
+>    real e sem comprovação de inferência.
+>
+> Registre este pedido integralmente e as correções em PROMPTS.md.
+> Preserve as demais informações e pendências.
+> Não altere código, dados, LICENSE ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff.
+
+- **Correções registradas:** a seção 8 de `docs/documentacao-tecnica.md` agora informa que Guilherme confirmou a procedência sintética dos chamados e que as licenças dos quatro modelos foram identificadas, mantendo pendentes as licenças específicas do dataset e dos resultados. Em `evidencias/README.md`, a afirmação desatualizada foi substituída: os testes de `tests/test_ollama_client.py` simulam `requests.post`, respostas e erros; não dependem de serviço Ollama real ou de modelos instalados e não comprovam conectividade nem inferência.
+- **Verificação da fonte:** `tests/test_ollama_client.py` usa `unittest.mock.patch` em `src.ollama_client.requests.post` para os casos de geração e resposta mockada; os casos de conexão e HTTP também são simulados.
+- **Escopo:** somente documentação foi alterada; código, dados, `LICENSE` e tag `v1.0` foram preservados; modelos não foram executados; não houve commit ou push.
+
 ---
 
 
