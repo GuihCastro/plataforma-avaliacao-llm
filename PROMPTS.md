@@ -850,6 +850,37 @@ O comando solicitado foi executado na `.venv`:
 - **Alterações:** criado `docs/origem-dados-e-licencas.md` com a confirmação de procedência separada da análise estrutural, os quatro modelos e seus papéis, digests completos, quantizações, fontes e resumos das condições. O texto destaca a restrição não comercial Qwen Research para o juiz Qwen 3B, distingue-a da Apache 2.0 do Qwen 1.5B e não atribui MIT ao dataset nem às saídas. `docs/documentacao-tecnica.md` e `evidencias/README.md` agora apontam para o documento e mantêm pendente a licença específica do dataset e dos resultados.
 - **Escopo:** `LICENSE`, código, dados, resultados e tag não foram alterados; modelos não foram executados; não houve commit ou push.
 
+### Corrigindo informações desatualizadas sobre procedência, licenças e testes
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Corrija duas afirmações desatualizadas:
+>
+> 1. Em docs/documentacao-tecnica.md, seção 8:
+>    registre que a procedência sintética foi confirmada e as
+>    licenças dos quatro modelos foram identificadas.
+>    Preserve como pendente a definição das licenças específicas
+>    do dataset e dos resultados.
+>
+> 2. Em evidencias/README.md:
+>    substitua a afirmação de que o teste do cliente depende
+>    do Ollama local. Confira tests/test_ollama_client.py e
+>    descreva os testes simulados, sem dependência de serviço
+>    real e sem comprovação de inferência.
+>
+> Registre este pedido integralmente e as correções em PROMPTS.md.
+> Preserve as demais informações e pendências.
+> Não altere código, dados, LICENSE ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff.
+
+- **Correções registradas:** a seção 8 de `docs/documentacao-tecnica.md` agora informa que Guilherme confirmou a procedência sintética dos chamados e que as licenças dos quatro modelos foram identificadas, mantendo pendentes as licenças específicas do dataset e dos resultados. Em `evidencias/README.md`, a afirmação desatualizada foi substituída: os testes de `tests/test_ollama_client.py` simulam `requests.post`, respostas e erros; não dependem de serviço Ollama real ou de modelos instalados e não comprovam conectividade nem inferência.
+- **Verificação da fonte:** `tests/test_ollama_client.py` usa `unittest.mock.patch` em `src.ollama_client.requests.post` para os casos de geração e resposta mockada; os casos de conexão e HTTP também são simulados.
+- **Escopo:** somente documentação foi alterada; código, dados, `LICENSE` e tag `v1.0` foram preservados; modelos não foram executados; não houve commit ou push.
+
 ---
 
 
