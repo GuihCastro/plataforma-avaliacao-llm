@@ -713,6 +713,49 @@ O comando solicitado foi executado na `.venv`:
 - **Alterações:** o README identifica essas fontes e liga os relatórios, preserva os CSVs históricos e esclarece o comportamento padrão do painel. `evidencias/README.md` registra a confirmação atribuída a Guilherme e retira apenas a pendência da escolha da bateria; as limitações e demais pendências permanecem.
 - **Escopo:** nenhum código, dado, relatório das execuções ou tag foi alterado; modelos não foram executados; não houve commit ou push.
 
+### Justificativas arquiteturais confirmadas por Guilherme
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Documente as justificativas arquiteturais confirmadas agora
+> por Guilherme:
+>
+> - Streamlit: montar o painel em Python rapidamente, sem
+>   desenvolver um frontend separado.
+> - CSV: armazenar e consultar resultados de forma simples
+>   e inspecionável, suficiente para o escopo atual.
+> - Ollama local: executar os modelos no próprio ambiente,
+>   sem depender de uma API externa paga.
+> - Docker Compose: reunir painel e Ollama em uma configuração
+>   reproduzível.
+>
+> Atualize docs/documentacao-tecnica.md com essas justificativas.
+> Identifique a confirmação como informada por Guilherme nesta
+> etapa; não afirme que já estava registrada anteriormente.
+>
+> Não invente testes, avaliações formais de alternativas ou
+> manifestações dos demais integrantes. Descreva o comportamento
+> implementado, preservando as limitações existentes.
+>
+> Atualize evidencias/README.md para registrar essas justificativas
+> como confirmadas. Encerre somente a pendência correspondente
+> às motivações confirmadas; preserve as demais.
+>
+> Registre este pedido integralmente, a confirmação de Guilherme
+> e as alterações na seção dele em PROMPTS.md.
+>
+> Não altere código, resultados ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff
+> e git status --short.
+
+- **Confirmação registrada:** Guilherme informou nesta etapa as motivações de rapidez e ausência de frontend separado para Streamlit; simplicidade e inspeção dos CSVs para o escopo atual; execução local sem depender de API externa paga para Ollama; e reunião do painel com Ollama em configuração reproduzível por Docker Compose. Não se afirma que essas motivações já estivessem documentadas nem que houve avaliação formal de alternativas ou manifestação dos demais integrantes.
+- **Alterações:** `docs/documentacao-tecnica.md` registra as justificativas e descreve o comportamento observado. Também corrige a descrição do Compose: a configuração atual define `app` e `ollama`, mas a inicialização documentada não comprova inferência bem-sucedida. `evidencias/README.md` registra as justificativas como confirmadas por Guilherme e mantém pendentes a avaliação formal de alternativas e outras motivações não confirmadas.
+- **Escopo:** nenhum código, resultado ou tag foi alterado; modelos não foram executados; não houve commit ou push.
+
 ---
 
 
