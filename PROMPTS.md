@@ -713,6 +713,87 @@ O comando solicitado foi executado na `.venv`:
 - **Alterações:** o README identifica essas fontes e liga os relatórios, preserva os CSVs históricos e esclarece o comportamento padrão do painel. `evidencias/README.md` registra a confirmação atribuída a Guilherme e retira apenas a pendência da escolha da bateria; as limitações e demais pendências permanecem.
 - **Escopo:** nenhum código, dado, relatório das execuções ou tag foi alterado; modelos não foram executados; não houve commit ou push.
 
+### Justificativas arquiteturais confirmadas por Guilherme
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Documente as justificativas arquiteturais confirmadas agora
+> por Guilherme:
+>
+> - Streamlit: montar o painel em Python rapidamente, sem
+>   desenvolver um frontend separado.
+> - CSV: armazenar e consultar resultados de forma simples
+>   e inspecionável, suficiente para o escopo atual.
+> - Ollama local: executar os modelos no próprio ambiente,
+>   sem depender de uma API externa paga.
+> - Docker Compose: reunir painel e Ollama em uma configuração
+>   reproduzível.
+>
+> Atualize docs/documentacao-tecnica.md com essas justificativas.
+> Identifique a confirmação como informada por Guilherme nesta
+> etapa; não afirme que já estava registrada anteriormente.
+>
+> Não invente testes, avaliações formais de alternativas ou
+> manifestações dos demais integrantes. Descreva o comportamento
+> implementado, preservando as limitações existentes.
+>
+> Atualize evidencias/README.md para registrar essas justificativas
+> como confirmadas. Encerre somente a pendência correspondente
+> às motivações confirmadas; preserve as demais.
+>
+> Registre este pedido integralmente, a confirmação de Guilherme
+> e as alterações na seção dele em PROMPTS.md.
+>
+> Não altere código, resultados ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff
+> e git status --short.
+
+- **Confirmação registrada:** Guilherme informou nesta etapa as motivações de rapidez e ausência de frontend separado para Streamlit; simplicidade e inspeção dos CSVs para o escopo atual; execução local sem depender de API externa paga para Ollama; e reunião do painel com Ollama em configuração reproduzível por Docker Compose. Não se afirma que essas motivações já estivessem documentadas nem que houve avaliação formal de alternativas ou manifestação dos demais integrantes.
+- **Alterações:** `docs/documentacao-tecnica.md` registra as justificativas e descreve o comportamento observado. Também corrige a descrição do Compose: a configuração atual define `app` e `ollama`, mas a inicialização documentada não comprova inferência bem-sucedida. `evidencias/README.md` registra as justificativas como confirmadas por Guilherme e mantém pendentes a avaliação formal de alternativas e outras motivações não confirmadas.
+- **Escopo:** nenhum código, resultado ou tag foi alterado; modelos não foram executados; não houve commit ou push.
+
+### Correção de informações desatualizadas na documentação técnica
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Corrija as informações desatualizadas em
+> docs/documentacao-tecnica.md, preservando as justificativas
+> arquiteturais já registradas.
+>
+> Confira README.md, evidencias/README.md, os relatórios reais,
+> .github/workflows/tests.yml e tests/test_ollama_client.py.
+>
+> Atualize as seções afetadas para refletir:
+> - CI aprovada na v1.0, com link da execução e captura existentes;
+> - comparação e regressão reais, com seus logs;
+> - reconciliação concluída, distinguindo históricos e execuções reais;
+> - fontes do relatório final já confirmadas por Guilherme;
+> - comportamento efetivo dos testes simulados, sem afirmar
+>   dependência de Ollama quando não existir.
+>
+> Preserve os registros históricos como históricos.
+> Mantenha a ressalva de que a validação INICIAL do Compose não
+> incluiu inferência; diferencie-a das execuções reais posteriores.
+>
+> Preserve a informação de que o vídeo mantido tem aproximadamente
+> 1min43s e não atende ao intervalo de 3–5 minutos.
+> Não invente novas validações nem encerre outras pendências.
+>
+> Registre integralmente este pedido e as correções em PROMPTS.md.
+> Não altere código, resultados ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff.
+
+- **Correções registradas:** atualizadas as tabelas para identificar os resultados do CSV histórico e separá-los da comparação real; diferenciados o CSV arquivado da regressão real, com links aos respectivos relatórios e logs; marcada como concluída a reconciliação e registradas as fontes reais confirmadas por Guilherme. Atualizada a seção de CI com a execução aprovada e a captura existentes. Corrigida a descrição de `test_ollama_client.py`: requisições e falhas são simuladas, sem dependência de um serviço Ollama ou de modelos instalados. Preservadas como históricas as verificações anteriores e a ressalva de que a validação inicial do Compose não incluiu inferência, distinta das execuções reais posteriores. Mantida a duração de aproximadamente 1 min 43 s do vídeo e a pendência de que não atende ao intervalo de 3–5 minutos; outras pendências não foram encerradas.
+- **Escopo:** nenhum código, resultado ou tag foi alterado; modelos não foram executados; não houve commit ou push.
+
 ---
 
 
