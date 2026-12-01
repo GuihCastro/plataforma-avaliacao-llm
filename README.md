@@ -14,15 +14,17 @@
 
 Plataforma para avaliar modelos de linguagem e prompts na classificação de chamados de suporte em português. Projeto Integrador — Tema 3.
 
-## Relatórios de execuções reais
+## Fontes selecionadas para o relatório final
 
-- [Comparação real de modelos — 26/11/2026](docs/comparacao-20261126-200844.md)
-- [Regressão real de prompt — 23/11/2026](docs/regressao-20261123-213619.md)
+- **Comparação:** execução `20261126-200844`, com três modelos, 100 chamados por modelo e acurácias exatas de 52% / 20% / 38%. Consulte o [relatório da comparação real](docs/comparacao-20261126-200844.md).
+- **Regressão:** execução `20261123-213619`, com 20 pares, acurácia de 50% no prompt original e 0% no degradado (queda de 50 p.p.). Consulte o [relatório da regressão real](docs/regressao-20261123-213619.md).
 - [Índice de evidências](evidencias/README.md)
+
+Essas são as fontes confirmadas por Guilherme para o relatório final. Os CSVs históricos permanecem preservados; o painel continua abrindo por padrão os [resultados históricos dos modelos](eval/results/results_100_metrics.csv) e a regressão arquivada.
 
 ## Painel de resultados (T11)
 
-O painel abre os [resultados salvos dos modelos](eval/results/results_100_metrics.csv). Compare acurácia, latência de geração e tokens, selecione um modelo e consulte o chamado, a resposta original e o parecer do juiz. A consulta funciona localmente, sem iniciar o Ollama.
+O painel abre por padrão os resultados históricos dos modelos em [`eval/results/results_100_metrics.csv`](eval/results/results_100_metrics.csv). Compare acurácia, latência de geração e tokens, selecione um modelo e consulte o chamado, a resposta original e o parecer do juiz. A consulta funciona localmente, sem iniciar o Ollama.
 
 Em **Fonte dos resultados**, você também pode abrir a demonstração sintética ou carregar um arquivo. O JSON segue o [contrato de avaliação](docs/contrato-avaliacao.md). O CSV usa UTF-8 e vírgulas, com as colunas obrigatórias `model`, `input`, `expected`, `response` e `correct` (true/false). A coluna opcional `prompt_version` separa os resultados por versão. No CSV histórico, essa informação aparece como ausente.
 
