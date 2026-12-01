@@ -756,6 +756,44 @@ O comando solicitado foi executado na `.venv`:
 - **Alterações:** `docs/documentacao-tecnica.md` registra as justificativas e descreve o comportamento observado. Também corrige a descrição do Compose: a configuração atual define `app` e `ollama`, mas a inicialização documentada não comprova inferência bem-sucedida. `evidencias/README.md` registra as justificativas como confirmadas por Guilherme e mantém pendentes a avaliação formal de alternativas e outras motivações não confirmadas.
 - **Escopo:** nenhum código, resultado ou tag foi alterado; modelos não foram executados; não houve commit ou push.
 
+### Correção de informações desatualizadas na documentação técnica
+
+- **Data:** 30/11/2026
+- **Responsável:** Guilherme Henrique de Castro
+- **Ferramenta:** GitHub Copilot SDK no VS Code.
+- **Pedido completo:**
+
+> Corrija as informações desatualizadas em
+> docs/documentacao-tecnica.md, preservando as justificativas
+> arquiteturais já registradas.
+>
+> Confira README.md, evidencias/README.md, os relatórios reais,
+> .github/workflows/tests.yml e tests/test_ollama_client.py.
+>
+> Atualize as seções afetadas para refletir:
+> - CI aprovada na v1.0, com link da execução e captura existentes;
+> - comparação e regressão reais, com seus logs;
+> - reconciliação concluída, distinguindo históricos e execuções reais;
+> - fontes do relatório final já confirmadas por Guilherme;
+> - comportamento efetivo dos testes simulados, sem afirmar
+>   dependência de Ollama quando não existir.
+>
+> Preserve os registros históricos como históricos.
+> Mantenha a ressalva de que a validação INICIAL do Compose não
+> incluiu inferência; diferencie-a das execuções reais posteriores.
+>
+> Preserve a informação de que o vídeo mantido tem aproximadamente
+> 1min43s e não atende ao intervalo de 3–5 minutos.
+> Não invente novas validações nem encerre outras pendências.
+>
+> Registre integralmente este pedido e as correções em PROMPTS.md.
+> Não altere código, resultados ou a tag v1.0.
+> Não execute modelos nem faça commit/push.
+> Confira links, execute git diff --check e apresente o diff.
+
+- **Correções registradas:** atualizadas as tabelas para identificar os resultados do CSV histórico e separá-los da comparação real; diferenciados o CSV arquivado da regressão real, com links aos respectivos relatórios e logs; marcada como concluída a reconciliação e registradas as fontes reais confirmadas por Guilherme. Atualizada a seção de CI com a execução aprovada e a captura existentes. Corrigida a descrição de `test_ollama_client.py`: requisições e falhas são simuladas, sem dependência de um serviço Ollama ou de modelos instalados. Preservadas como históricas as verificações anteriores e a ressalva de que a validação inicial do Compose não incluiu inferência, distinta das execuções reais posteriores. Mantida a duração de aproximadamente 1 min 43 s do vídeo e a pendência de que não atende ao intervalo de 3–5 minutos; outras pendências não foram encerradas.
+- **Escopo:** nenhum código, resultado ou tag foi alterado; modelos não foram executados; não houve commit ou push.
+
 ---
 
 

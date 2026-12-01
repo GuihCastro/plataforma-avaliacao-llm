@@ -1,7 +1,7 @@
 # Documentação técnica — T17
 
-**Versão:** primeira versão para revisão
-**Base:** branch `docs/t17-documentacao-e-evidencias`, no merge do PR #9 (`3b9e07c`).
+**Versão:** revisão documental de 30/11/2026
+**Base histórica:** primeira versão preparada na branch `docs/t17-documentacao-e-evidencias`, no merge do PR #9 (`3b9e07c`).
 **Escopo:** documentar a implementação encontrada nesta branch; não representa aprovação de critérios de avaliação pela equipe.
 
 ## 1. Visão geral e arquitetura
@@ -131,13 +131,13 @@ No CSV de resultados, cada modelo pode ser selecionado para consultar seus regis
 | `llama3.2:3b` | 24 | 100 |
 | `gemma3:1b` | 32 | 100 |
 
-Há uma divergência que não deve ser ocultada: [Métricas de consumo](Metricas_consumo.md) informa 49, 22 e 37 acertos; o CSV e a [análise de erros](analise_erros_classificacao.md) indicam 46, 24 e 32. Para esta documentação, os números da tabela acima foram conferidos diretamente no CSV; a reconciliação do relatório está pendente.
+O CSV acima é a comparação histórica consultada pelo painel. A divergência apontada em versões anteriores foi reconciliada: [Métricas de consumo](Metricas_consumo.md) agora distingue esses resultados históricos (46/24/32) da comparação real `20261126-200844` (52/20/38). A comparação real avaliou os mesmos 100 chamados por modelo; consulte o [relatório](comparacao-20261126-200844.md) e o [log original](../evidencias/comparacao-20261126-200844.txt). Os valores e tempos das duas execuções não devem ser combinados.
 
-### Regressão arquivada e seleção futura
+### Regressão arquivada, execução real e fontes selecionadas
 
-O arquivo `eval/results/results_old/regression_results_prompt_comparison.csv` contém 20 pares e 20 chamados distintos. Nele, o prompt original tem 10 acertos (50%) e o degradado tem 3 (15%), diferença de **−35 pontos percentuais**. Essa é uma amostra de uma execução arquivada, não uma decisão sobre qual bateria será usada na entrega.
+O arquivo histórico `eval/results/results_old/regression_results_prompt_comparison.csv`, exibido pelo painel, contém 20 pares e 20 chamados distintos: 10 acertos no prompt original (50%) e 3 no degradado (15%), diferença de −35 pontos percentuais. Esse registro arquivado permanece distinto da execução real `20261123-213619`, que também avaliou 20 chamados distintos e obteve 10 acertos originais (50%) e zero degradados (0%), queda de 50 pontos percentuais. Consulte o [relatório real](regressao-20261123-213619.md) e o [log original](../evidencias/regressao-20261123-213619.txt).
 
-A seção 5 do [registro de interações](../PROMPTS.md) atribui à T16 a escolha da bateria para o relatório e registra que a equipe ainda decidirá qual execução usar. Não trate os 20 pares arquivados como a bateria final selecionada.
+Guilherme confirmou a comparação real `20261126-200844` e a regressão real `20261123-213619` como fontes selecionadas para o relatório final; essa confirmação não representa manifestações dos demais integrantes. Os CSVs históricos permanecem preservados e o painel continua abrindo-os por padrão. A reconciliação dos números está concluída, sem combinar execuções.
 
 ### Revisão humana e calibração
 
@@ -193,13 +193,13 @@ Para validar as leituras, cálculos e interface sem executar modelos:
 .\.venv\Scripts\python.exe -m pytest -q tests/test_app.py tests/test_results_csv.py
 ```
 
-Na verificação registrada nesta branch, o resultado foi **17 testes e 16 subtestes aprovados**. O histórico de execuções da T11 e seu último resultado estão em [PROMPTS.md](../PROMPTS.md).
+Como registro histórico da verificação focada da T11, foram relatados **17 testes e 16 subtestes aprovados**; esse resultado não é uma execução desta atualização. O histórico está em [PROMPTS.md](../PROMPTS.md).
 
-O comando `.\.venv\Scripts\python.exe -m pytest -q` também inclui `tests/test_ollama_client.py`; o teste de geração bem-sucedida depende de um Ollama acessível e do modelo solicitado. A aprovação dos testes de painel/CSV não equivale a uma avaliação completa dos modelos.
+O workflow [`tests.yml`](../.github/workflows/tests.yml) instala as dependências e executa `python -m pytest -q tests/`; ele não inicia nem configura um serviço Ollama. Em [`test_ollama_client.py`](../tests/test_ollama_client.py), as requisições de geração são simuladas com `patch` de `requests.post` e respostas mockadas; os casos de erro de conexão e HTTP também são simulados. Portanto, esses testes não dependem de Ollama ou de modelos instalados, e não comprovam conectividade real nem execução de modelos.
 
-Não foi localizado workflow de CI versionado, tag `v1.0` ou execução de Actions para ela. A evidência final exigida continua pendente: link direto para a execução verde correspondente à tag `v1.0` e captura de tela dessa execução. A quantidade de testes executados não substitui uma medição de cobertura; cobertura percentual ainda não foi medida.
+A CI da tag `v1.0` foi aprovada: [execução do GitHub Actions 45918634750](https://github.com/GuihCastro/plataforma-avaliacao-llm/actions/runs/45918634750), commit `7f6c641a3d487979b38bfc02f510acd10d448ace`, conclusão `Success`, com `43 passed, 16 subtests passed in 3.89s`. A [captura da execução](../evidencias/imagens/ci-v1.0.png) está disponível. O registro de 19/11/2026 sobre ausência de CI, preservado em [evidencias/README.md](../evidencias/README.md), é histórico e anterior a essa evidência. A cobertura percentual ainda não foi medida.
 
-O [`compose.yaml`](../compose.yaml) atual configura os serviços `app` e `ollama`. O [`Dockerfile`](../Dockerfile) inicia o Streamlit na porta 8501; o Compose configura o app para acessar Ollama em `http://ollama:11434`. Essa configuração reúne os serviços, mas não constitui, por si só, evidência de inferência bem-sucedida; a validação de inicialização registrada em [`evidencias/README.md`](../evidencias/README.md) não incluiu teste de comunicação do backend com Ollama.
+O [`compose.yaml`](../compose.yaml) atual configura os serviços `app` e `ollama`. O [`Dockerfile`](../Dockerfile) inicia o Streamlit na porta 8501; o Compose configura o app para acessar Ollama em `http://ollama:11434`. A validação **inicial** do Compose, registrada em [`evidencias/README.md`](../evidencias/README.md), conferiu a inicialização e a interface, mas não incluiu inferência nem teste da comunicação entre o backend e Ollama. Isso é distinto das execuções reais posteriores: a regressão `20261123-213619` tem [relatório](regressao-20261123-213619.md) e [log](../evidencias/regressao-20261123-213619.txt) próprios; a comparação `20261126-200844` também tem [relatório](comparacao-20261126-200844.md) e [log](../evidencias/comparacao-20261126-200844.txt) próprios.
 
 ## 8. Segurança, privacidade e limitações
 
@@ -208,8 +208,8 @@ O [`compose.yaml`](../compose.yaml) atual configura os serviços `app` e `ollama
 - O cliente não mostra configuração de autenticação para a API Ollama. Não exponha essa API ou o painel a redes não confiáveis sem controles adicionais.
 - A métrica `correct` da comparação de modelos é baseada em igualdade textual após normalização simples no script; ela pode classificar como erro uma resposta semanticamente adequada com texto diferente. O resultado do juiz é armazenado em campos separados.
 - As amostras arquivadas são limitadas. Os 20 pares da regressão são uma execução específica; os 30 registros de revisão humana são apenas 10 chamados repetidos entre três modelos. Não generalize esses números para todos os chamados.
-- Os relatórios existentes não são todos consistentes com os CSVs. Verifique a origem dos números e registre a reconciliação antes de usá-los como resultados finais.
-- Não há vídeo de demonstração de 3–5 minutos, em tela inteira, mostrando `docker compose up` e o fluxo principal; os logs completos da avaliação e a CI verde com link e captura da tag `v1.0` também não foram identificados. Embora o Compose configure o painel e Ollama, a validação de inicialização não demonstra inferência bem-sucedida. As justificativas listadas acima foram informadas por Guilherme nesta etapa; isso não documenta avaliação formal de alternativas nem manifestações dos demais integrantes. A origem/licença dos dados e as licenças dos modelos continuam pendentes.
+- A reconciliação dos números foi concluída: os resultados históricos estão separados da comparação real, assim como a regressão arquivada da regressão real. A comparação e a regressão reais selecionadas por Guilherme têm relatórios e logs próprios; não combine seus dados com os históricos.
+- O vídeo mantido em [`evidencias/videos/video-demonstracao.mp4`](../evidencias/videos/video-demonstracao.mp4) dura 1 min 42,891 s (aproximadamente 1 min 43 s) e não atende ao intervalo solicitado de 3–5 minutos. A CI aprovada na tag `v1.0` está documentada acima. A ressalva sobre ausência de inferência refere-se somente à validação inicial do Compose, não às execuções reais posteriores. As justificativas arquiteturais informadas por Guilherme não equivalem a avaliação formal de alternativas nem a manifestações dos demais integrantes. A origem/licença dos dados e as licenças dos modelos continuam pendentes.
 - SQLite, execução de avaliações pelo painel e identificação das versões dos prompts continuam pendentes; consulte a lista de pendências de arquitetura acima.
 - Três falhas analisadas estão descritas em [Analise_erros.md](Analise_erros.md): [Qwen — webcam classificada como instalação](https://github.com/GuihCastro/plataforma-avaliacao-llm/blob/main/docs/Analise_erros.md#L11), [Qwen — faixa preta no monitor classificada como instalação](https://github.com/GuihCastro/plataforma-avaliacao-llm/blob/main/docs/Analise_erros.md#L20) e [Llama — conexão cabeada classificada como acesso](https://github.com/GuihCastro/plataforma-avaliacao-llm/blob/main/docs/Analise_erros.md#L29).
 
