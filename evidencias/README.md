@@ -76,7 +76,7 @@ Esta execução real e seus resultados são distintos da [regressão arquivada e
 - [Metadados originais](../eval/results/execucoes/20261126-200844/comparacao.csv.metadata.json)
 - [Log original em UTF-16](comparacao-20261126-200844.txt)
 
-Os três modelos avaliaram os mesmos 100 chamados, totalizando 300 registros e 52/20/38 acertos. Os arquivos originais foram preservados como obtidos. Esta comparação não altera os resultados históricos nem o painel existente. A pendência de CI verde na tag `v1.0` permanece inalterada.
+Os três modelos avaliaram os mesmos 100 chamados, totalizando 300 registros e 52/20/38 acertos. Os arquivos originais foram preservados como obtidos. Esta comparação não altera os resultados históricos nem o painel existente. A CI da tag `v1.0` foi aprovada na [execução 45918634750](https://github.com/GuihCastro/plataforma-avaliacao-llm/actions/runs/45918634750), com [captura comprobatória](imagens/ci-v1.0.png) disponível neste índice.
 
 ## Gravação da demonstração
 

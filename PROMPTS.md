@@ -1651,3 +1651,29 @@ Por isso, o resultado não deve ser interpretado como garantia de desempenho ger
 - Conferidos os detalhes e logs do job `pytest`: conclusão `success` e saída `43 passed, 16 subtests passed in 3.89s`.
 - Atualizado `evidencias/README.md` com a evidência obtida, link direto da execução, commit, resultado, resumo dos testes, link relativo e exibição da captura. A observação da revisão de 19/11/2026 sobre ausência de CI foi preservada como histórica e anterior à evidência atual; as demais pendências foram mantidas.
 - Nenhum código, resultado ou tag foi alterado. Não foram executados modelos ou CI, e não foi feito commit nem push. `git diff --check` e `git status --short` foram verificados após estas alterações.
+
+## Correção da referência à CI na comparação real
+
+### Pedido completo de Guilherme
+
+> Em evidencias/README.md, na seção
+> “Comparação real — 20261126-200844”, substitua somente:
+>
+> A pendência de CI verde na tag `v1.0` permanece inalterada.
+>
+> Por:
+>
+> A CI da tag `v1.0` foi aprovada na [execução 45918634750](https://github.com/GuihCastro/plataforma-avaliacao-llm/actions/runs/45918634750), com [captura comprobatória](imagens/ci-v1.0.png) disponível neste índice.
+>
+> Preserve a observação histórica de 19/11 e o restante do texto.
+> Registre este pedido integralmente e a correção na seção
+> de Guilherme em PROMPTS.md.
+>
+> Não altere código, resultados ou a tag.
+> Não execute modelos nem faça commit/push.
+> Execute git diff --check e apresente o diff e git status --short.
+
+### Alterações e verificações realizadas
+
+- Confirmado que `evidencias/README.md`, na seção indicada, contém a frase substituta e os links solicitados; a observação histórica de 19/11 e o restante do texto foram preservados.
+- Registrado este pedido integralmente nesta seção. Nenhum código, resultado ou tag foi alterado; não foram executados modelos nem feito commit ou push.
