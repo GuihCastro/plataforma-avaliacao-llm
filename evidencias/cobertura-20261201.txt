@@ -1,0 +1,29 @@
+Cobertura da suite simulada — preparação documental — 01/12/2026
+Fonte: cópia dos arquivos do commit f77797f21757c9af03f907c5bf2ca507514c8e2b.
+Ambiente isolado Linux; Python 3.12.16; pytest 9.2.0; Coverage.py 7.18.0.
+Dependências: streamlit 1.68.0; pandas 3.1.2; requests 2.34.2.
+Conexões socket.connect/connect_ex bloqueadas por sitecustomize temporário, inclusive no subprocesso.
+Nenhum modelo foi executado. Esta execução não é a CI da tag v1.0.
+
+Comando medido: python -m coverage run --source=src,eval -m pytest -q tests/
+Saída observada: 43 passed, 16 subtests passed in 13.97s
+Comandos de relatório: python -m coverage report -m; python -m coverage json -o ../coverage.json
+
+Arquivo | Linhas executáveis | Executadas | Ausentes | Cobertura
+eval/calibration.py | 92 | 0 | 92 | 0.00%
+eval/generate_test_cases.py | 24 | 0 | 24 | 0.00%
+eval/human_review.py | 128 | 0 | 128 | 0.00%
+eval/model_comparison.py | 207 | 175 | 32 | 84.54%
+eval/regression_test.py | 54 | 0 | 54 | 0.00%
+eval/rejudge_human_review.py | 68 | 0 | 68 | 0.00%
+eval/rejudge_results.py | 23 | 0 | 23 | 0.00%
+src/__init__.py | 0 | 0 | 0 | 100.00%
+src/app.py | 185 | 159 | 26 | 85.95%
+src/avaliador.py | 29 | 0 | 29 | 0.00%
+src/llm_judge.py | 39 | 36 | 3 | 92.31%
+src/ollama_client.py | 74 | 71 | 3 | 95.95%
+src/results_csv.py | 139 | 128 | 11 | 92.09%
+
+Total: 569 / 1062 linhas executáveis; 53,578154425612055%; terminal arredonda para 54%.
+Sem cobertura de branches. O subprocesso de tests/test_backend.py não está incluído automaticamente na coleta do processo principal.
+Não interpretar cobertura de linhas como precisão dos modelos ou validação do juiz.
