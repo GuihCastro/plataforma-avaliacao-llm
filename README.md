@@ -1,5 +1,7 @@
-# Tema 3: Plataforma de Avaluação de LLMs
-**Curso:** EAD_PROINT_100.DD-ADS-PI-10-74.2026.74
+# Tema 3: Plataforma de Avaliação de LLMs
+**Curso:** Análise e Desenvolvimento de Sistemas (ADS)
+
+**Identificação da disciplina:** EAD_PROINT_100.DD-ADS-PI-10-74.2026.74
 
 **Disciplina:** Projeto Integrador
 
@@ -9,10 +11,30 @@
 | --- | --- |
 | Guilherme Henrique de Castro | 2409953 |
 | Johnny Henrique Viudes | 2413104 |
-| Hugo | 2411493 |
-| Mateus | 2409692 |
+| Hugo Miyada | 2411493 |
+| Mateus Henrique Gualberto Francisco dos Santos | 2409692 |
 
 Plataforma para avaliar modelos de linguagem e prompts na classificação de chamados de suporte em português. Projeto Integrador — Tema 3.
+
+## Documentos e evidências da entrega
+
+| Material | Arquivo |
+|---|---|
+| Trabalho de pesquisa em PDF | [Pesquisa acadêmica](docs/pesquisa-abnt.pdf) |
+| Documentação técnica em Markdown | [Instalação, uso e reprodução](docs/documentacao-tecnica.md) |
+| Evidências e resultados | [Índice de evidências](evidencias/README.md) |
+| Vídeo da demonstração | [Gravação registrada](evidencias/videos/video-demonstracao.mp4) |
+| Recálculo dos números, sem inferência | [Utilitário de leitura dos arquivos](docs/recalcular_metricas.py) |
+
+A pesquisa distingue as execuções reais selecionadas dos resultados históricos do painel. Suas limitações estão explicitadas; a conferência final do conteúdo e das referências cabe aos autores. O vídeo mantido por Guilherme tem aproximadamente 1min43s e permanece abaixo dos 3–5 minutos solicitados.
+
+Para recalcular os números preservados, execute na raiz:
+
+```powershell
+python docs/recalcular_metricas.py
+```
+
+Esse comando não consulta modelos nem altera os arquivos. A [medição isolada de cobertura](evidencias/cobertura-20261201.txt) está separada da CI histórica da tag `v1.0`.
 
 ## Fontes selecionadas para o relatório final
 

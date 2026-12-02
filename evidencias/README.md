@@ -1,11 +1,13 @@
 # Índice de evidências — T17
 
-Este índice liga as afirmações da documentação técnica às fontes do repositório e indica como conferi-las. A documentação é uma primeira versão: observações marcadas como pendentes precisam de confirmação ou de evidência anexada.
+Este índice liga as afirmações da documentação às fontes do repositório e indica como conferi-las. Revisão de integração documental: 02/12/2026. Os registros históricos permanecem identificados e as pendências não resolvidas continuam explícitas.
 
 ## Afirmações verificadas
 
 | Afirmação | Fonte | Como conferir |
 |---|---|---|
+| A pesquisa acadêmica e o guia técnico foram preparados em arquivos distintos. | [Pesquisa em PDF](../docs/pesquisa-abnt.pdf), [texto editável](../docs/pesquisa-texto.md), [documentação técnica](../docs/documentacao-tecnica.md). | O PDF possui 18 páginas textuais, além dos elementos pré e pós-textuais. O guia técnico descreve instalação, interface, decisões retrospectivas e reprodução. A presença dos arquivos não representa aprovação pela banca nem dispensa a revisão das referências pelo grupo. |
+| Os números selecionados podem ser recalculados sem nova inferência. | [`docs/recalcular_metricas.py`](../docs/recalcular_metricas.py), CSVs e sidecar das execuções reais. | Execute `python docs/recalcular_metricas.py` na raiz: acertos 52/20/38, regressão 10/0 e 190 consultas adicionais ao juiz, com dois vereditos inválidos. O baseline de 17% é retrospectivo; a revisão humana histórica tem 30 avaliações de dez chamados distintos. O script mostra a diferença dos hashes LF/CRLF sem alterar o dataset. |
 | A validação manual de inicialização do painel pelo Docker Compose foi realizada em 23/11/2026 por Guilherme. | [`docker-compose-inicializacao.txt`](docker-compose-inicializacao.txt), [`docker-compose-status.txt`](docker-compose-status.txt). | `docker-compose-inicializacao.txt` contém a saída dos serviços obtida com `docker compose logs --no-color --timestamps`; não contém as etapas de construção da imagem. A conclusão do build foi conferida separadamente na saída de `docker compose up --build` enviada por Guilherme ao ChatGPT. O status mostra `app` e `ollama` em execução. Guilherme abriu e conferiu no `localhost:8501` as telas de resultados dos modelos, regressão arquivada e demonstração JSON. O ChatGPT conferiu as saídas e capturas enviadas. Essa validação não incluiu inferência nem teste da comunicação entre o backend e o Ollama. |
 | A execução real de regressão `20261123-213619` avaliou 20 chamados distintos com `qwen2.5:1.5b`: 10 acertos originais, zero degradados e queda de 50 p.p. | [Relatório da execução](../docs/regressao-20261123-213619.md), [CSV](../eval/results/execucoes/20261123-213619/regressao.csv), [log](regressao-20261123-213619.txt). | Recalcular as contagens no CSV. O relatório documenta configuração, horários em Brasília, comparação exata normalizada sem juiz LLM e os limites desta rodada específica. |
 | As justificativas para Streamlit, CSV, Ollama local e Docker Compose foram informadas por Guilherme nesta etapa. | [`docs/documentacao-tecnica.md`](../docs/documentacao-tecnica.md), [`PROMPTS.md`](../PROMPTS.md), [`compose.yaml`](../compose.yaml), [`Dockerfile`](../Dockerfile). | As justificativas foram registradas sem atribuí-las a uma avaliação formal de alternativas nem a manifestações dos demais integrantes. O comportamento e as limitações implementadas permanecem descritos separadamente na documentação técnica. |
@@ -26,7 +28,7 @@ Este índice liga as afirmações da documentação técnica às fontes do repos
 | `eval.calibration` seleciona um CSV calibrado localmente e calcula concordância sem chamar modelos. | [`eval/calibration.py`](../eval/calibration.py), [`eval/rejudge_results.py`](../eval/rejudge_results.py), [`eval/rejudge_human_review.py`](../eval/rejudge_human_review.py). | `calibration.py` usa `input()` para escolher arquivo e lê CSV; não importa `LLMJudge`/`OllamaClient`. Os scripts `rejudge_*` usam `LLMJudge`, que pode chamar `qwen2.5:3b` via Ollama. |
 | A origem e os tratamentos dos dados estão documentados sem atribuir autoria individual não registrada. | [`docs/origem-dados-e-licencas.md`](../docs/origem-dados-e-licencas.md), [`eval/generate_test_cases.py`](../eval/generate_test_cases.py), [`eval/model_comparison.py`](../eval/model_comparison.py), [`eval/regression_test.py`](../eval/regression_test.py), [`eval/human_review.py`](../eval/human_review.py). | A confirmação de Guilherme sobre os chamados artificiais está separada da análise estrutural; ela não define autoria individual ou licença do dataset. |
 | A licença MIT do repositório não se estende automaticamente aos dados, pesos ou saídas. | [`LICENSE`](../LICENSE), [`docs/origem-dados-e-licencas.md`](../docs/origem-dados-e-licencas.md). | As licenças dos quatro pesos e suas fontes estão identificadas. Licenças específicas do dataset e dos CSVs/saídas não foram definidas nesta confirmação; não se presume MIT. |
-| A cobertura de testes ainda não foi medida. | [`tests/`](../tests), [`PROMPTS.md`](../PROMPTS.md). | O histórico registra quantidade de testes, não porcentagem de cobertura; não foi encontrado relatório gerado por ferramenta de coverage. |
+| Uma medição isolada da suíte em 01/12/2026 registrou 569/1062 linhas executáveis, ou 53,58% de cobertura em `src` e `eval`. | [Relatório da medição](cobertura-20261201.txt), [JSON original](cobertura-20261201.json), [documentação técnica](../docs/documentacao-tecnica.md#7-testes-cobertura-e-integração-contínua). | Coverage.py 7.18.0, com 43 testes e 16 subtestes aprovados em ambiente isolado e conexões de rede bloqueadas. A apresentação arredondada é 54%. Não houve cobertura de branches ou coleta automática do subprocesso do teste de backend. Essa medição não é a CI da tag `v1.0` e não comprova inferência real. |
 | SQLite, avaliação disparada pelo painel e identificação/versionamento dos prompts são pendências. | [`src/app.py`](../src/app.py), [`src/results_csv.py`](../src/results_csv.py), [`eval/results/results_100_metrics.csv`](../eval/results/results_100_metrics.csv). | O painel lê arquivos locais; não há uso de SQLite nem chamada de execução da avaliação. Parser admite `prompt_version` opcional, mas o CSV atual não tem essa coluna. |
 
 ### Resultado da verificação dos CSVs nesta rodada
@@ -39,6 +41,15 @@ Contagens calculadas a partir dos arquivos locais:
 - Revisão humana e versão calibrada: 30 linhas cada; 10 por modelo e 10 mensagens distintas.
 
 Essas contagens verificam a estrutura e os campos registrados; não reexecutam os modelos nem validam manualmente cada classificação.
+
+## Medição isolada de cobertura — 01/12/2026
+
+- [Registro textual e versões do ambiente](cobertura-20261201.txt)
+- [Dados JSON da ferramenta](cobertura-20261201.json)
+- Resultado da suíte: `43 passed, 16 subtests passed in 13.97s`.
+- Cobertura: 569 de 1.062 linhas executáveis em `src` e `eval`, 53,58%; sem branches e sem coleta automática do subprocesso.
+
+A medição foi realizada na preparação documental, sem inferência e com conexões de rede bloqueadas. Ela é independente da CI histórica aprovada na tag `v1.0`, cujos logs registram outro ambiente e tempo. A integração de 02/12/2026 apenas incorporou os registros existentes; não executou novamente os testes ou modelos.
 
 ## Pendências e situação da reconciliação
 

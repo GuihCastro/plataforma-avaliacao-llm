@@ -884,6 +884,70 @@ O comando solicitado foi executado na `.venv`:
 ---
 
 
+### Preparação do trabalho de pesquisa e revisão do guia técnico — 01/12/2026
+
+#### Pedido e requisitos fornecidos por Guilherme
+
+Guilherme forneceu a orientação de entrega de dois documentos: pesquisa em PDF conforme ABNT, em `docs/pesquisa-abnt.pdf`, com 12–20 páginas textuais; e documentação técnica Markdown em `docs/`. A orientação recebida contém os requisitos a seguir.
+
+> Cada grupo entrega dois documentos com finalidades diferentes: um trabalho de pesquisa em padrão ABNT, que apresenta e avalia o projeto como um estudo, e uma documentação técnica, que permite a outra pessoa instalar, usar e reproduzir o sistema.
+>
+> Trabalho de pesquisa: pergunta por que o problema importa e com que evidência a solução funciona; leitor professor/banca; formato PDF; 12–20 páginas textuais; rascunhos 14/11 e 21/11.
+>
+> Normas: NBR 14724, 10520, 6023, 6028, 6027 e 6024, nas versões vigentes. A4, fonte Times New Roman ou Arial 12, espaçamento 1,5, margens superior/esquerda 3 cm, inferior/direita 2 cm; citações longas com recuo de 4 cm e fonte 10.
+>
+> Estrutura: capa, folha de rosto, resumo e abstract com palavras-chave, listas de figuras/tabelas quando houver e sumário; 1 Introdução, 2 Referencial teórico, 3 Metodologia, 4 Resultados e discussão, 5 Considerações finais; referências e apêndices.
+>
+> A introdução apresenta problema, objetivo e justificativa. O referencial resume o estado da arte. A metodologia descreve arquitetura, dados, métricas e baseline. Resultados apresentam avaliação experimental com tabelas e gráficos. Considerações finais tratam de limitações, riscos éticos e trabalhos futuros.
+>
+> Mínimo de oito referências; pelo menos quatro artigos científicos, documentação oficial ou normas. Uso de IA permitido para revisar e organizar. Toda citação e referência precisa ser conferida pelo grupo na fonte original. Referências inexistentes ou inventadas constituem falta grave. Ferramentas sugeridas: LibreOffice/Google Docs/abnTeX2 e Zotero.
+>
+> Documentação técnica: visão geral, diagrama de componentes e fluxo; pré-requisitos, variáveis sem chaves e comando de inicialização; três a cinco registros de arquitetura com contexto, decisão e alternativas descartadas; API/interface/comandos; dados e modelos com origem, licença, tratamento e ficha; reprodução dos experimentos e métricas com um comando; testes, CI e cobertura; segurança, privacidade, limitações e LGPD; manual passo a passo com capturas. Uma pessoa externa deve conseguir instalar, executar e reproduzir usando a documentação.
+
+O trecho acima é uma transcrição organizada dos requisitos, não uma reprodução literal integral da mensagem. A rubrica completa foi fornecida em resposta à solicitação de esclarecimento: critérios 1–6 de grupo e 7 individual, totalizando 100 pontos, com os pesos 10/20/20/15/10/15/10 para problema e planejamento; funcionamento; avaliação experimental; engenharia; uso crítico da IA; documentação/demonstração; contribuição e defesa oral. Os critérios específicos exigem ao menos trinta casos avaliados por humanos, concordância juiz/humanos, regressão intencional, tempo/tokens por bateria e relatório dos erros do juiz.
+
+#### Identificação confirmada
+
+- Guilherme Henrique de Castro, RA 2409953.
+- Hugo Miyada, RA 2411493.
+- Johnny Henrique Viudes, RA 2413104.
+- Mateus Henrique Gualberto Francisco dos Santos, RA 2409692 — nome atualizado por Guilherme nesta etapa.
+- Professor Alessandro Silva Ferreira; cidade Jundiaí.
+
+#### Trabalho realizado com apoio de IA
+
+- Consultados o rascunho, os documentos e os arquivos do repositório após o PR 27, commit `f77797f21757c9af03f907c5bf2ca507514c8e2b`.
+- Reestruturado o texto acadêmico e redigidos trechos com apoio de IA, usando as execuções reais selecionadas: comparação `20261126-200844` e regressão `20261123-213619`. Preparados PDF, fonte Markdown, quatro figuras e tabelas. Não se atribui aos integrantes a conferência final que ainda precisarão realizar.
+- Consultadas fontes primárias de seis artigos e documentação oficial; verificadas versões das normas em guias universitários. Não se afirma leitura integral de normas de acesso restrito. As datas estimadas das páginas sem publicação identificada estão assinaladas como `[2026?]`.
+- Recalculados os resultados sem inferência: 52/20/38 acertos; baseline constante retrospectivo 17%; análise por categoria; 190 consultas ao juiz, 188 negativas válidas e dois JSONs inválidos; regressão 10/0; revisão humana histórica 30 avaliações de dez chamados, acordo 100% e kappa 1.
+- Verificado que o hash registrado `4cc4...62dd4` corresponde ao CSV CRLF; o arquivo LF do Git tem hash `20e498...7fc6d`. A diferença apenas das quebras de linha reproduz o hash registrado. Os arquivos originais não foram reescritos.
+- Preparado `docs/recalcular_metricas.py`, que apenas lê arquivos e imprime as métricas. Não chama modelos nem altera dados.
+- Revisado o guia técnico com configuração Docker/local, precedência das variáveis, quatro registros de decisão retrospectivos, comandos de saída protegida, manual com capturas, segurança e limites. Não se inventa avaliação formal anterior de alternativas.
+- Medida a cobertura em ambiente Linux/Python 3.12.16 isolado, com conexões de rede bloqueadas: pytest 9.2.0 registrou `43 passed, 16 subtests passed in 13.97s`. Coverage.py 7.18.0 mediu 569/1062 linhas executáveis em `src` e `eval`, 53,58%; não houve medição de branches ou coleta automática do subprocesso. Preservados relatório e JSON em `evidencias/cobertura-20261201.*`. Essa execução não é a CI histórica da tag.
+- Mantidas explícitas as limitações: não há teste reservado comprovado, baseline definido previamente ou revisão humana independente da rodada recente; os trinta registros históricos não representam trinta chamados distintos. Vídeo curto e licenças específicas do dataset/resultados continuam pendentes conforme registros anteriores.
+- Nenhum modelo foi executado; nenhum resultado histórico, código da aplicação ou tag foi alterado. Não houve commit ou push. Os arquivos foram preparados para revisão e integração pelo grupo.
+
+#### Verificações e revisão humana
+
+O script de recálculo foi executado sobre a cópia dos arquivos e suas saídas foram conferidas com os números do texto. O PDF foi renderizado para inspeção de paginação e apresentação. A conferência das referências e a aprovação final do conteúdo pelos autores ainda são necessárias segundo a orientação da disciplina. Este registro foi incorporado à seção de Guilherme em 02/12/2026, preservando os pedidos anteriores.
+
+### Integração dos arquivos Markdown da entrega — 02/12/2026
+
+- **Pedido integral de Guilherme:**
+
+> As alterações indicadas nos arquivos md devem ser feitar por você ou pelo copilot
+
+- **Ferramenta:** ChatGPT, preparando os arquivos para integração local.
+- **Fonte conferida:** versão pública de `main` no commit `f77797f21757c9af03f907c5bf2ca507514c8e2b`; o repositório ainda não continha o PDF e as atualizações do pacote.
+- **Alterações realizadas:** corrigido o título do README, explicitado o nome do curso, completados os nomes de Hugo e Mateus e adicionados os links da pesquisa, guia técnico, evidências, vídeo e recálculo. O índice de evidências passou a vincular o PDF, o texto editável e a cobertura medida em 01/12, preservando a distinção em relação à CI histórica.
+- **Registro preservado:** a preparação documental anterior foi incorporada à seção de Guilherme. O conteúdo histórico anterior deste arquivo foi preservado; não foi substituído por um resumo.
+- **Correção de orientação:** Guilherme não precisa editar manualmente os Markdown ou incorporar um trecho em `PROMPTS.md`. O pacote contém versões completas dos arquivos alterados, prontas para copiar sobre a base indicada. O arquivo avulso `registro-para-PROMPTS.md` foi retirado do pacote porque seu conteúdo já foi integrado.
+- **Tratamento do PDF no Git:** o primeiro `git diff --check` interpretou o PDF como texto e apontou espaços internos do formato. Foi adicionado `.gitattributes` com `docs/pesquisa-abnt.pdf binary`, sem alterar o PDF, para preservar seus bytes e obter um diff apropriado do arquivo binário.
+- **Escopo:** não houve alteração do PDF, código da aplicação, resultados originais, licenças ou tag; não foram executados modelos nem repetidos testes de inferência. Não houve commit, push ou publicação no GitHub nesta preparação. A publicação e o envio acadêmico continuam a cargo do usuário.
+- **Verificação:** a integridade do histórico de `PROMPTS.md`, os destinos dos links relativos e o diff de whitespace foram conferidos na preparação do pacote. A suíte e a cobertura de 01/12 não foram apresentadas como novas execuções desta integração.
+
+---
+
 # Registro de uso de IA na programação — Plataforma de Avaliação de LLMs
 
 **Hugo — IA e Avaliação**
